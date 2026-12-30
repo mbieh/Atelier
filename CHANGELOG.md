@@ -4,6 +4,27 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## 1.6.3 - 2026-12-30
+
+### Changed
+
+- The theme picker's preview of `Atelier` is the smaller file FreshRSS ships since it took the theme in: the same picture at 90 KB instead of 245 KB.
+
+### Fixed
+
+- Feed names in the sidebar use the room they have. FreshRSS's base sheet narrows a category heading by 75px to leave space for its counter, on a selector that also matches the feed titles below it, so a name was cut short with a third of the row still empty beside it.
+- The title and authors of an article no longer run under its date. In a row that shows the feed name but no summary, the title spanned the date's column as well; it now ends before the date and is truncated there, and in a narrow window it has the line to itself.
+- A failing or muted feed keeps its row in the global view. The ⚠ or 🔇 in front of the name took the name's column, which pushed the name to the far edge and the counter onto a second line; it has a column of its own now. A long name without spaces wraps instead of running over the counter, in every feed row of that view.
+- The reader view starts with the sidebar closed, unless the reader left it open earlier in the session. Atelier showed it on the desktop even while FreshRSS considered it closed, so the first press of the toolbar's sidebar button had no visible effect.
+- Categories and feeds without unread articles are hidden again when FreshRSS is set to hide them. Atelier's own layout overrode that for categories in the sidebar and for feeds in the global view, so empty rows stayed on screen.
+- Article rows stay readable in a narrow desktop window. The date never gave way, so with every topline control switched on it could squeeze the title or the feed name down to nothing. Up to 52rem of stream width the title now has a line to itself, with the date above it — beside the feed name where one is shown. Up to 46rem the date moves to a line of its own below the text in rows with a feed name, and a landscape preview takes the width of a square one.
+- The unread counts of the main stream, important feeds, favourites and "My labels" follow along while you read. Atelier took them from an attribute FreshRSS writes once per page load, so they stood still until the next one.
+- Long names under "My labels" end in an ellipsis before their unread count instead of running through it.
+- The icon-only website column no longer reserves an empty space when favicons are switched off, on the desktop and on small screens.
+- The statistics page shows one of its expand and collapse buttons at a time, as FreshRSS intends.
+- "Mark as read" folds into its menu at 840px and below, as in FreshRSS's own themes, and the menu's trigger carries a check there. The action itself is the menu's first entry.
+- Printing leaves out the toolbar, the sidebar and the article rows again, on any paper size, and an open mobile sidebar no longer darkens the page.
+
 ## 1.6.2 - 2026-11-24
 
 ### Fixed
