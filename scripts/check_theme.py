@@ -137,6 +137,41 @@ REQUIRED_LAYOUT_RULES = (
         '.aside_feed .category.tags .tree-folder-items .item > .item-title:not([data-unread="0"])::after',
         "content: none",
     ),
+    LayoutRule(
+        ".flux .flux_header.websiteicon > .item.website:not(:has(.favicon))",
+        "display: none",
+    ),
+    # Title and date share a line only while there is room for both.
+    LayoutRule(
+        ".flux .flux_header:is(.websitename, .websitefull):not(.has-summary) > .item.titleAuthorSummaryDate > .title",
+        "grid-column: 1",
+        DESKTOP,
+    ),
+    LayoutRule(
+        ".flux .flux_header:is(.websitename, .websitefull):not(.has-summary) > .item.titleAuthorSummaryDate > .title",
+        "grid-column: 1 / -1",
+        "@container main (max-width: 52rem)",
+    ),
+    LayoutRule(
+        ".flux .flux_header:is(.websitename, .websitefull):not(.has-summary) > .item.titleAuthorSummaryDate > .date",
+        "grid-row: 1",
+        "@container main (max-width: 52rem)",
+    ),
+    LayoutRule(
+        ".flux .flux_header .item.titleAuthorSummaryDate > .date",
+        "overflow-wrap: break-word",
+        "@container main (max-width: 52rem)",
+    ),
+    LayoutRule(
+        ".flux .flux_header > .item.thumbnail.landscape",
+        "width: 80px",
+        "@container main (max-width: 46rem)",
+    ),
+    LayoutRule(
+        ".flux .flux_header:is(.websitename, .websitefull).has-date > .item.titleAuthorSummaryDate > .date",
+        "grid-row: -2 / -1",
+        "@container main (max-width: 46rem)",
+    ),
     LayoutRule("body", "flex-direction: column", DESKTOP),
     # The row carries its own leading inset, so the feed eyebrow stays flush with the title even when the topline hides the read and favorite controls and .item.website becomes the first child.
     LayoutRule(".flux .flux_header", "margin-inline: 0.5rem"),

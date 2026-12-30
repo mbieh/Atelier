@@ -1378,6 +1378,11 @@ main.prompt h1,
 	padding-inline-start: 0;
 }
 
+/* With favicons switched off FreshRSS still emits the icon-only cell, empty but for whitespace. */
+.flux .flux_header.websiteicon > .item.website:not(:has(.favicon)) {
+	display: none;
+}
+
 @media (min-width: 841px) {
 	/* Optional article controls occupy named intrinsic columns. The source feed becomes an eyebrow above the title, keeping every thumbnail on one shared axis instead of shifting it with each feed name's intrinsic width. */
 	.flux_header {
@@ -1665,8 +1670,10 @@ main.prompt h1,
 		padding-block: 0.125rem 0;
 	}
 
+	/* Without a summary the date is centred across both rows, so the title ends where the date's column begins. */
 	.flux .flux_header:is(.websitename, .websitefull):not(.has-summary) >
 	.item.titleAuthorSummaryDate > .title {
+		grid-column: 1;
 		padding-block-end: 0.625rem;
 	}
 
@@ -1682,6 +1689,88 @@ main.prompt h1,
 	.item.titleAuthorSummaryDate > .date {
 		grid-row: 1;
 		align-self: end;
+	}
+
+	/* The date never shrinks, so beside a narrow stream it would leave the title next to nothing, down to zero width with a larger font. There the row is laid out as one with a summary is: the date moves up beside the feed name and the title takes the full line. The limit is in rem so that it grows with the reader's font size; "main" is the container FreshRSS declares on the stream. */
+
+	@container main (max-width: 52rem) {
+		.flux .flux_header:is(.websitename, .websitefull):not(.has-summary) >
+		.item.titleAuthorSummaryDate > .title {
+			grid-column: 1 / -1;
+		}
+
+		.flux .flux_header:is(.websitename, .websitefull):not(.has-summary) >
+		.item.titleAuthorSummaryDate > .date {
+			grid-row: 1;
+			align-self: end;
+		}
+
+		/* The feed name keeps a minimum, and a date in a long-winded language wraps rather than pushing it out. */
+		.flux_header:is(.websitename, .websitefull) {
+			grid-template-columns: auto auto auto minmax(3.5rem, 1fr) auto auto auto auto;
+		}
+
+		.flux_header:is(.websitename, .websitefull):not(.has-thumbnail) {
+			grid-template-columns: auto auto var(--frss-padding-flux-items, 0.75rem)
+				minmax(3.5rem, 1fr) auto auto auto auto;
+		}
+
+		/* Without a feed name there is no line to share, so the date takes one of its own above the title. */
+		.flux .flux_header:not(.websitename, .websitefull) > .item.titleAuthorSummaryDate {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: "date" "title" "summary";
+		}
+
+		/* A block rather than a flex row, so the text wraps inside the padding instead of being clipped by it. A month's name is broken only where the line cannot hold it at all. */
+		.flux .flux_header .item.titleAuthorSummaryDate > .date {
+			display: block;
+			inline-size: auto;
+			padding-inline-start: 0.5rem;
+			overflow-wrap: break-word;
+			text-align: end;
+			white-space: normal;
+		}
+	}
+
+	/* On the narrowest desktop streams the feed name and the date do not fit side by side either. The date takes a last row of its own there, and a landscape preview the footprint of a square one. */
+
+	@container main (max-width: 46rem) {
+		.flux_header:is(.websitename, .websitefull).has-date {
+			--at-article-row-end: 5;
+			grid-template-rows: repeat(4, auto);
+		}
+
+		.flux_header:is(.websitename, .websitefull).has-date:not(.has-summary) {
+			--at-article-row-end: 4;
+			grid-template-rows: repeat(3, auto);
+		}
+
+		.flux .flux_header:is(.websitename, .websitefull).has-date >
+		.item.titleAuthorSummaryDate > .title {
+			padding-block-end: 0;
+		}
+
+		.flux .flux_header:is(.websitename, .websitefull).has-date >
+		.item.titleAuthorSummaryDate > .summary {
+			margin-block-end: 0;
+		}
+
+		.flux .flux_header:is(.websitename, .websitefull).has-date >
+		.item.titleAuthorSummaryDate > .date {
+			grid-column: 1 / -1;
+			grid-row: -2 / -1;
+			padding-block: 0.25rem 0.625rem;
+			padding-inline: 0;
+			text-align: start;
+		}
+
+		.flux .flux_header > .item.thumbnail.landscape {
+			width: 80px;
+		}
+
+		.flux .flux_header > .item.thumbnail.landscape.small {
+			width: 40px;
+		}
 	}
 
 	.flux .flux_header:is(.websitename, .websitefull) >
