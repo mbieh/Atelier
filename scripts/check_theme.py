@@ -118,6 +118,25 @@ REQUIRED_LAYOUT_RULES = (
     LayoutRule("#global", "grid-template-rows: auto minmax(min-content, 1fr)", DESKTOP),
     LayoutRule("#global > .aside", "grid-row: 1 / -1", DESKTOP),
     LayoutRule("#global > .nav_menu ~ main", context=DESKTOP),
+    # Feed names fill their track, and a label's bare text is cut short by its own block.
+    LayoutRule(
+        ".aside_feed .tree-folder-items .item > .item-title > .title", "width: auto"
+    ),
+    LayoutRule(
+        ".aside_feed .tags .tree-folder-items .item > .item-title",
+        "text-overflow: ellipsis",
+    ),
+    LayoutRule(
+        ".aside_feed .tags .tree-folder-items .item > .item-title", "display: block"
+    ),
+    LayoutRule(
+        '.aside_feed .tags .tree-folder-items .item > .item-title:not([data-unread="0"])::before',
+        "float: inline-end",
+    ),
+    LayoutRule(
+        '.aside_feed .category.tags .tree-folder-items .item > .item-title:not([data-unread="0"])::after',
+        "content: none",
+    ),
     LayoutRule("body", "flex-direction: column", DESKTOP),
     # The row carries its own leading inset, so the feed eyebrow stays flush with the title even when the topline hides the read and favorite controls and .item.website becomes the first child.
     LayoutRule(".flux .flux_header", "margin-inline: 0.5rem"),
@@ -213,7 +232,11 @@ REQUIRED_LAYOUT_RULES = (
         "grid-template-columns: auto minmax(0, 1fr) auto",
     ),
     LayoutRule(".aside_feed .tree-folder.category[data-unread]"),
-    LayoutRule(".tree-folder-title[data-unread]:not([data-unread=", partial=True),
+    # FreshRSS's script keeps only the title's count current for the fixed entries at the top.
+    LayoutRule(
+        '.aside_feed .category:is(.all, .important, .favorites, .tags) > .tree-folder-title > .title:not([data-unread="0"])::before',
+        "content: attr(data-unread)",
+    ),
     LayoutRule("#sidebar .tree-folder > .tree-folder-title > button.dropdown-toggle"),
     # Configuration sidebar: the duplicated back link and its empty section.
     LayoutRule(".item.nav-section:first-child:not(", partial=True),
