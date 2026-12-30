@@ -3340,6 +3340,14 @@ legend {
 	align-items: center;
 	min-inline-size: 0;
 	width: auto;
+	/* The name is a bare text node, so a long one without spaces cannot be truncated; it wraps instead of running over the counter. */
+	overflow-wrap: anywhere;
+}
+
+/* FreshRSS marks a failing or muted feed with a glyph in ::before, which is a grid item of its own here and needs a column, or it takes the name's and pushes the counter onto a second line. */
+#stream.global .box-content > .item.feed:is(.error, .mute) > .item-title {
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	column-gap: 0.25rem;
 }
 
 #stream.global .box-content > .item.feed > .item-title:not([data-unread="0"])::after {

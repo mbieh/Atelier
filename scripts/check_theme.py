@@ -141,6 +141,15 @@ REQUIRED_LAYOUT_RULES = (
         ".flux .flux_header.websiteicon > .item.website:not(:has(.favicon))",
         "display: none",
     ),
+    LayoutRule(
+        "#stream.global .box-content > .item.feed > .item-title",
+        "overflow-wrap: anywhere",
+    ),
+    # The glyph in front of a failing or muted feed has a column of its own.
+    LayoutRule(
+        "#stream.global .box-content > .item.feed:is(.error, .mute) > .item-title",
+        "grid-template-columns: auto minmax(0, 1fr) auto",
+    ),
     # Title and date share a line only while there is room for both.
     LayoutRule(
         ".flux .flux_header:is(.websitename, .websitefull):not(.has-summary) > .item.titleAuthorSummaryDate > .title",
