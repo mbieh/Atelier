@@ -49,6 +49,17 @@ Copy `Atelier` — or any of the `Atelier-*` palette folders — into `p/themes/
 
 **Keep the folder names as they are.** FreshRSS stores the folder name as the theme's identity, so renaming `Atelier-Stone` later resets the theme selection of everyone using it.
 
+### Included with FreshRSS
+
+**From version 1.31.2 on, FreshRSS brings `Atelier` along.** There is nothing to install: pick it in the settings, and it is updated together with FreshRSS. The eight `Atelier-*` palettes are not included and are still installed as described below.
+
+If you installed `Atelier` yourself before, hand it over to FreshRSS when you update to 1.31.2 or later. Your theme selection stays, because the folder name is the same.
+
+- **Docker:** remove the volume for `Atelier`. As long as it is mounted, it hides the version that comes with FreshRSS.
+- **Git:** delete `p/themes/Atelier` before you run `git pull`. Otherwise Git stops, because it would have to overwrite your files.
+
+A release here can be ahead of the one in FreshRSS. If you want it sooner, you can still copy or mount `Atelier` over the included folder, and it is then yours to keep up to date.
+
 ### Download as a ZIP
 
 1. Download the repository as a ZIP archive and unpack it.
