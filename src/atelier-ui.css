@@ -994,6 +994,13 @@ a.dropdown-toggle::before {
 	margin-inline-end: 0.75rem;
 }
 
+/* "Hide categories and feeds with no unread articles" is a display: none in the base layer, which the grids of the category rows here and of the feed rows in the global view would override. The labels are asked for the count in their title, which is the current one. */
+.aside_feed.state_unread .tree-folder.category:not(.active, .tags)[data-unread="0"],
+.aside_feed.state_unread .tree-folder.tags:not(.active):has(> .tree-folder-title > .title[data-unread="0"]),
+#stream.global.state_unread .box-content > .item.feed:not(.active)[data-unread="0"] {
+	display: none;
+}
+
 /* Feed entries use lightweight ghost rows. */
 .aside_feed .tree-folder-items .item {
 	margin: 1px 6px;
@@ -1235,7 +1242,8 @@ a.dropdown-toggle::before {
 		grid-row: 2;
 	}
 
-	/* FreshRSS restores the persisted state from sessionStorage after parsing. The resting states therefore remain transition-free. A transition is enabled only while an actual sidebar control owns focus, which preserves atomic restoration on reload while keeping explicit toggles animated. */
+	/* FreshRSS restores the persisted state from sessionStorage after parsing. The resting states therefore remain transition-free. A transition is enabled only while an actual sidebar control owns focus, which preserves atomic restoration on reload while keeping explicit toggles animated. The reader view starts without the sidebar: FreshRSS leaves it unmarked there until the toolbar toggle adds .visible, so the resting state is the absence of that class rather than .is-hidden. */
+	.reader #global > .aside:not(.visible),
 	#global > .aside.is-hidden {
 		display: block;
 		width: 0;
@@ -1247,6 +1255,7 @@ a.dropdown-toggle::before {
 		pointer-events: none;
 	}
 
+	:dir(rtl) .reader #global > .aside:not(.visible),
 	:dir(rtl) #global > .aside.is-hidden {
 		transform: translateX(0.75rem);
 	}
@@ -1337,6 +1346,23 @@ main.prompt h1,
 		gap: 0.5rem;
 		padding-inline-start: 0.5rem;
 		text-align: start;
+	}
+
+	/* FreshRSS folds "Mark as read" into its menu on a small screen, where the same action is the first entry, and marks the trigger with a check. The id is the 1.29 name of the group. */
+	.nav_menu .group:is(.nav_menu_read_all, #nav_menu_read_all) .read_all.btn {
+		display: none;
+	}
+
+	.nav_menu .group:is(.nav_menu_read_all, #nav_menu_read_all) > form > .dropdown {
+		border-inline-start: 0;
+	}
+
+	.nav_menu .group:is(.nav_menu_read_all, #nav_menu_read_all) > form > .dropdown > a.dropdown-toggle {
+		border-radius: var(--at-radius-inner);
+	}
+
+	.nav_menu .group:is(.nav_menu_read_all, #nav_menu_read_all) > form > .dropdown > a.dropdown-toggle::before {
+		mask-image: url("icons/tick-color.svg");
 	}
 
 	/* The configuration and subscription views emit their own bar holding one sidebar button. The base layer keeps it display:block, so it never followed the centred toolbar and sat on no axis at all. Put it on the page's text axis, where the heading below it starts. */
@@ -4002,6 +4028,12 @@ html.controller_stats .box .box-title .btn {
 	line-height: 1;
 }
 
+/* FreshRSS pairs an expand and a collapse button and shows one of them by :target; the display above would show both. */
+html.controller_stats .box:not(:target) .box-title .btn.target-visible,
+html.controller_stats .box:target .box-title .btn.target-hidden {
+	display: none;
+}
+
 html.controller_stats .box .box-title .btn:hover {
 	background: var(--accent);
 	color: var(--accent-foreground);
@@ -4150,6 +4182,27 @@ summary:focus-visible {
 
 	:where(.darkMode_auto) .box .box-title form .dropdown a.dropdown-toggle {
 		background-image: url("icons/more-dark.svg");
+	}
+}
+
+/*=== 21. Print =====================================================*/
+
+/* FreshRSS prints the article and nothing around it. The layout rules above outweigh its list of selectors, so the list is restated here at a weight they cannot reach, with the backdrop of an open mobile sidebar added to it. */
+
+@media print {
+	.header,
+	.aside,
+	.close-aside,
+	.nav_menu,
+	.transition,
+	.flux_header,
+	.flux_content .bottom,
+	.pagination,
+	#stream-footer,
+	.stream-footer,
+	#nav_entries,
+	.dropdown-toggle {
+		display: none !important;
 	}
 }
 /*rtl:end:ignore*/

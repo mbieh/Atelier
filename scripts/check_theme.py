@@ -118,6 +118,12 @@ REQUIRED_LAYOUT_RULES = (
     LayoutRule("#global", "grid-template-rows: auto minmax(min-content, 1fr)", DESKTOP),
     LayoutRule("#global > .aside", "grid-row: 1 / -1", DESKTOP),
     LayoutRule("#global > .nav_menu ~ main", context=DESKTOP),
+    # The desktop shell forces the sidebar to display: block, so the reader view has to close it again until the toggle opens it.
+    LayoutRule(".reader #global > .aside:not(.visible)", "width: 0", DESKTOP),
+    LayoutRule(".reader #global > .aside:not(.visible)", "visibility: hidden", DESKTOP),
+    LayoutRule(
+        ".reader #global > .aside:not(.visible)", "pointer-events: none", DESKTOP
+    ),
     # Feed names fill their track, and a label's bare text is cut short by its own block.
     LayoutRule(
         ".aside_feed .tree-folder-items .item > .item-title > .title", "width: auto"
@@ -137,9 +143,42 @@ REQUIRED_LAYOUT_RULES = (
         '.aside_feed .category.tags .tree-folder-items .item > .item-title:not([data-unread="0"])::after',
         "content: none",
     ),
+    # Grids and flex rows must not bring back what FreshRSS hides.
+    LayoutRule(
+        '.aside_feed.state_unread .tree-folder.category:not(.active, .tags)[data-unread="0"]',
+        "display: none",
+    ),
+    LayoutRule(
+        '#stream.global.state_unread .box-content > .item.feed:not(.active)[data-unread="0"]',
+        "display: none",
+    ),
     LayoutRule(
         ".flux .flux_header.websiteicon > .item.website:not(:has(.favicon))",
         "display: none",
+    ),
+    LayoutRule(
+        "html.controller_stats .box:not(:target) .box-title .btn.target-visible",
+        "display: none",
+    ),
+    LayoutRule(
+        "html.controller_stats .box:target .box-title .btn.target-hidden",
+        "display: none",
+    ),
+    LayoutRule(
+        ".nav_menu .group:is(.nav_menu_read_all, #nav_menu_read_all) .read_all.btn",
+        "display: none",
+        "@media (max-width: 840px)",
+    ),
+    *(
+        LayoutRule(selector, "display: none !important", "@media print")
+        for selector in (
+            ".header",
+            ".aside",
+            ".close-aside",
+            ".nav_menu",
+            ".flux_header",
+            ".flux_content .bottom",
+        )
     ),
     LayoutRule(
         "#stream.global .box-content > .item.feed > .item-title",
@@ -280,6 +319,10 @@ REQUIRED_LAYOUT_RULES = (
     LayoutRule(
         '.aside_feed .category:is(.all, .important, .favorites, .tags) > .tree-folder-title > .title:not([data-unread="0"])::before',
         "content: attr(data-unread)",
+    ),
+    LayoutRule(
+        '.aside_feed.state_unread .tree-folder.tags:not(.active):has(> .tree-folder-title > .title[data-unread="0"])',
+        "display: none",
     ),
     LayoutRule("#sidebar .tree-folder > .tree-folder-title > button.dropdown-toggle"),
     # Configuration sidebar: the duplicated back link and its empty section.
