@@ -349,6 +349,15 @@ REQUIRED_LAYOUT_RULES = (
     LayoutRule(".post .form-group.form-actions", "backdrop-filter: none"),
     # The row sticks to the bottom of the window, so the fields scroll beneath it and its surface has to be solid.
     LayoutRule(".post .form-group.form-actions", "background: var(--background)"),
+    # Without a viewport of room below the stream, its last screen of articles can never be marked as read by scrolling.
+    LayoutRule(
+        "#stream:is(.normal, .reader):has(#bigMarkAsRead.big)",
+        "margin-block-end: 100vh",
+    ),
+    LayoutRule(
+        "#panel:has(#bigMarkAsRead.big) > .stream-footer",
+        "margin-block-end: 100vh",
+    ),
     # Rows of other actions than saving share a fieldset and would stick on top of each other.
     LayoutRule(
         ".post .form-group.form-actions:not(:has(.btn-important))",
