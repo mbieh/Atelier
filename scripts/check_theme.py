@@ -926,11 +926,17 @@ def contrast_ratio(
     return (lighter + 0.05) / (darker + 0.05)
 
 
+# Roles the dark scheme has to state for itself. The override layer has a dark :root block of its own that only sets shadows, so finding some dark declaration is no proof that the colors were found.
+DARK_ROLES = ("--background", "--foreground", "--card", "--accent", "--muted-foreground")
+
+
 def scheme_declarations(rules: list[Rule], dark: bool) -> dict[str, str]:
     """Collect :root custom properties for one color scheme. Later declarations win, and the dark scheme is layered on top of the light one exactly as the cascade applies it."""
     values: dict[str, str] = {}
+    # The dark block carries the gate on its selector, so matching ":root" alone would skip it and hold the light scheme to the bars twice.
+    roots = {":root", f":root{DARK_MODE_GATE}"}
     for rule in rules:
-        if ":root" not in split_top_level(rule.selector, ","):
+        if roots.isdisjoint(split_top_level(rule.selector, ",")):
             continue
         in_dark = any("prefers-color-scheme: dark" in part for part in rule.context)
         if in_dark and not dark:
@@ -946,6 +952,14 @@ def scheme_declarations(rules: list[Rule], dark: bool) -> dict[str, str]:
 def check_contrast(rules: list[Rule], label: str, icon: Path) -> list[str]:
     """Hold one shipped palette to every contrast bar, in both schemes. The ramp guarantees nothing on its own: the roles pick their steps by the contrast they need, and a neutral with more chroma or a slightly different lightness rhythm can drop a pair below its bar. So this runs per folder, against the palette that folder actually ships."""
     errors: list[str] = []
+    light_roles = scheme_declarations(rules, False)
+    dark_roles = scheme_declarations(rules, True)
+    for name in DARK_ROLES:
+        if dark_roles.get(name) == light_roles.get(name):
+            errors.append(
+                f"{label}: the dark scheme does not set {name}, so its contrast "
+                "cannot be checked"
+            )
     for dark in (False, True):
         scheme = f"{label} {'dark' if dark else 'light'}"
         declarations = scheme_declarations(rules, dark)
