@@ -4,6 +4,22 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## 1.7.0 - 2026-12-31
+
+### Changed
+
+- Text is larger: 15px instead of 14px where it carries the content, such as article titles and menus, and 13.1px instead of 12.25px in most other places. Mapco had taken its share off the browser's size twice. Buttons, fields and spacing are set in the same unit and grow along, by about 7%.
+- Table headings, date separators, tags and remarks in small print are 12.2px. They were between 10 and 10.5px.
+
+### Fixed
+
+- The toolbar above the articles no longer slides under the sidebar button in a narrow desktop window with the sidebar open. Its groups wrap onto a second row.
+- Pages fit on a phone. The table of article icons in the display settings scrolls on its own instead of widening the page, the cards of the global view keep the same distance to both edges, a long button label in a form wraps, and notifications stay inside the window.
+- The last row of an article in the reader view, with its icons and date, takes a second line where it does not fit on one.
+- With a large browser font, the filters above the articles move closer together on a phone instead of running past the edge.
+- The row with the primary actions of a form no longer covers part of the focused field when it takes more lines than expected, as with a large browser font or a long label. In return it stays in view for longer where it takes fewer. As before, this needs a browser that supports scroll-driven animations.
+- "Logout" has the same weight as the entries around it in the sidebar of the settings, too.
+
 ## 1.6.4 - 2026-12-31
 
 ### Changed
