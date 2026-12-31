@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- The list of feeds in the sidebar scrolls only when its entries do not fit. FreshRSS ends it with 18em of invisible room, so the scrollbar appeared while there was still space below the last entry. The list now reaches to the bottom of the window, or to the previous and next buttons where they are shown.
 - A click in the empty space beside a feed name in an article row opens the article. The link of the feed name was as wide as the whole line, so it opened the feed instead. Where only the name is shown, without the feed's icon, a long name is cut at the end of the free space instead of at 150px. By Inverle, in FreshRSS.
 
 ## 1.7.0 - 2026-12-31
