@@ -347,6 +347,17 @@ REQUIRED_LAYOUT_RULES = (
     ),
     LayoutRule(".post .group-controls > .stick"),
     LayoutRule(".post .form-group.form-actions", "backdrop-filter: none"),
+    # The row sticks to the bottom of the window, so the fields scroll beneath it and its surface has to be solid.
+    LayoutRule(".post .form-group.form-actions", "background: var(--background)"),
+    # Rows of other actions than saving share a fieldset and would stick on top of each other.
+    LayoutRule(
+        ".post .form-group.form-actions:not(:has(.btn-important))",
+        "position: static",
+    ),
+    LayoutRule(
+        ".post .form-group.form-actions:has(.btn-attention ~ .btn-attention)",
+        "position: static",
+    ),
     # The gold star cannot follow the hover surface of the other row icons, which leaves it below 3:1.
     LayoutRule(
         '.flux_header > .item.manage > .item-element:has(> img[src$="/starred.svg"]):hover',
