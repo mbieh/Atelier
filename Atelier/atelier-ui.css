@@ -3393,9 +3393,9 @@ legend {
 	scroll-margin-block-end: 8rem;
 }
 
-@media (max-width: 480px) {
+@container at-settings (max-width: 48rem) {
 	.post .form-group:not(.form-actions) :is(input, select, textarea, button, a) {
-		scroll-margin-block-end: 11rem;
+		scroll-margin-block-end: 12rem;
 	}
 }
 
@@ -3417,14 +3417,34 @@ legend {
 		animation-range: entry 0% entry calc(100% + 5rem) !important;
 	}
 
-	/* Two buttons fit on one line in every language of FreshRSS. Three may take two lines, and three lines on a phone. */
-	.post .form-group.form-actions:has(.btn-important):has(.btn ~ .btn ~ .btn) {
+	/* How many lines the row takes depends on its buttons and on the room there is for them, in the font size of the reader. The limits hold for every language of FreshRSS. From 42rem on, the label column takes its share of the form, so a row that had just fitted on a line wraps once more. */
+
+	@container at-settings (max-width: 20rem) {
+		.post .form-group.form-actions:has(.btn-important) {
+			animation-range: entry 0% entry calc(100% + 8rem) !important;
+		}
+	}
+
+	@container at-settings (max-width: 31rem) or ((min-width: 42rem) and (max-width: 46rem)) {
+		.post .form-group.form-actions:has(.btn-important):has(.btn ~ .btn ~ .btn) {
+			animation-range: entry 0% entry calc(100% + 8rem) !important;
+		}
+	}
+
+	@container at-settings (max-width: 16rem) {
+		.post .form-group.form-actions:has(.btn-important):has(.btn ~ .btn ~ .btn) {
+			animation-range: entry 0% entry calc(100% + 12rem) !important;
+		}
+	}
+
+	/* The shortcuts have a second primary action, which loads the defaults, and its label is by far the longest. */
+	.post .form-group.form-actions:has(.btn-important ~ .btn-important):has(.btn ~ .btn ~ .btn) {
 		animation-range: entry 0% entry calc(100% + 8rem) !important;
 	}
 
-	@media (max-width: 480px) {
-		.post .form-group.form-actions:has(.btn-important):has(.btn ~ .btn ~ .btn) {
-			animation-range: entry 0% entry calc(100% + 11rem) !important;
+	@container at-settings (max-width: 31rem) or ((min-width: 42rem) and (max-width: 46rem)) {
+		.post .form-group.form-actions:has(.btn-important ~ .btn-important):has(.btn ~ .btn ~ .btn) {
+			animation-range: entry 0% entry calc(100% + 12rem) !important;
 		}
 	}
 }
