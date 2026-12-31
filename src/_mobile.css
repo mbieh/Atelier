@@ -16,21 +16,7 @@
 		}
 	}
 
-	.aside .toggle_aside,
-	#overlay .close,
-	.dropdown-menu .toggle_aside,
-	#slider .toggle_aside {
-		background-color: var(--main-first);
-
-		&:hover {
-			background-color: var(--main-first-alt);
-		}
-
-		.icon {
-			filter: grayscale(100%) brightness(2.5);
-		}
-	}
-
+	/* Atelier UI styles the bars that close a panel and all of their states; nothing structural is needed here. */
 	.header {
 		.item {
 			&.search {

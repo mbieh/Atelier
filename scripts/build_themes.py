@@ -52,7 +52,7 @@ PALETTE_FOOTER = """
 \t/* Light surfaces sit above the ramp; white is white in every scheme. */
 \t--at-scale-white: #fff;
 
-\t/* A rung the published ramp does not have. Dark raised surfaces -- row hover, active sidebar entries -- sit between the card at step 800 and step 700, which is already light enough to push secondary text below WCAG AA. Deriving it keeps the relationship identical in every scheme instead of asking each one for a hand-picked value. */
+\t/* A rung the published ramp does not have. The dark --secondary and --muted surfaces sit between the card at step 800 and step 700, which is already light enough to push secondary text below WCAG AA. Deriving it keeps the relationship identical in every scheme instead of asking each one for a hand-picked value. */
 \t--at-scale-750: color-mix(in srgb, var(--at-scale-700) 30%, var(--at-scale-800));
 
 """

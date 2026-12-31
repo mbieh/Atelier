@@ -347,6 +347,12 @@ REQUIRED_LAYOUT_RULES = (
     ),
     LayoutRule(".post .group-controls > .stick"),
     LayoutRule(".post .form-group.form-actions", "backdrop-filter: none"),
+    # The gold star cannot follow the hover surface of the other row icons, which leaves it below 3:1.
+    LayoutRule(
+        '.flux_header > .item.manage > .item-element:has(> img[src$="/starred.svg"]):hover',
+        "background-color: var(--card)",
+        DESKTOP,
+    ),
     LayoutRule(".btn", "padding-block: 0"),
     LayoutRule(".btn", "block-size: var(--at-control-size)"),
     LayoutRule(".header .item.search input", "max-inline-size: none"),
@@ -804,11 +810,13 @@ CONTRAST_PAIRS = (
     ("--muted-foreground", "--accent", 4.5),
     # The caption under the theme preview is a solid plate in the primary tone, with its own dimmed foreground on it.
     ("--at-plate-foreground", "--primary", 4.5),
-    # The quiet label tone sits on a tile and on that tile's hover surface.
+    # The quiet label tone names a disabled extension, on a tile and on that tile's hover surface, which is --at-row-hover further down and never the full --accent.
     ("--at-quiet-foreground", "--card", 4.5),
-    ("--at-quiet-foreground", "--accent", 4.5),
     ("--secondary-foreground", "--secondary", 4.5),
     ("--accent-foreground", "--accent", 4.5),
+    # The stronger hover step carries the labels of the sidebar buttons and the icons of an article row.
+    ("--sidebar-accent-foreground", "--at-accent-strong", 4.5),
+    ("--foreground", "--at-accent-strong", 4.5),
     ("--primary-foreground", "--primary", 4.5),
     ("--destructive-foreground", "--destructive", 4.5),
     ("--sidebar-foreground", "--sidebar", 4.5),
@@ -843,6 +851,8 @@ CONTRAST_PAIRS = (
     ("--favorite", "--card", 3.0),
     ("--favorite", "--background", 3.0),
     ("--favorite", "--favorite-muted", 3.0),
+    ("--favorite", "--at-row-hover", 3.0),
+    ("--favorite", "--at-row-current", 3.0),
 )
 
 # Deliberately not checked: the border of an alert against its own tint. The alert is identified by that tint and its text, both of which are checked above, so the border is a delimiter rather than the carrier of the state. Likewise --at-button-border: a button is identified by its label or icon, which are checked as text on --card, and by a raised surface and a focus ring that is checked. Only fields, whose empty boundary is the whole affordance, are held to 3:1 through --input.

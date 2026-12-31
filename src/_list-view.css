@@ -68,8 +68,7 @@
 
 	.website {
 		a {
-			color: var(--main-font-color);
-			opacity: 0.75;
+			color: var(--muted-foreground);
 		}
 	}
 
