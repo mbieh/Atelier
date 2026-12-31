@@ -2180,7 +2180,7 @@ main.prompt h1,
 
 /* Entries that act rather than link are buttons, such as logging out, and would stand out among the links in the weight of a button. */
 .dropdown-menu .item > button,
-.dropdown-menu .item .as-link {
+:is(.dropdown-menu, .aside.nav-list) .item .as-link {
 	font-weight: 400;
 }
 
