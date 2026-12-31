@@ -4,6 +4,28 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## 1.6.4 - 2026-12-31
+
+### Changed
+
+- Hover and selection are easier to see in the dark scheme. The surface behind both stood 1.1:1 against the card, less than half the step the light scheme takes; it is at about 1.25:1 in both now, and article rows, which use a softer mix of it, follow along.
+- The panel with the settings of a feed, category or extension opens in 180ms instead of 320ms and closes in 140ms instead of 240ms.
+- The primary actions of a settings form, such as saving, stay at the bottom of the window while their section is in view, as in FreshRSS's own themes. Rows that only hold other actions, such as deleting feeds, and the one that manages a user stay in their place. In browsers that support scroll-driven animations, the row gives way when it would cover the focused field. Elsewhere, extra scroll margin helps keep fields reached with the keyboard visible.
+
+### Fixed
+
+- More controls answer the pointer. The settings button in the header, "Subscription management" and the add button beside it had the same surface at rest and under the pointer, the FreshRSS logo opted out of any change, and on the desktop the read, favourite, label, share and link icons of an article row changed a color their images do not follow.
+- The icons in an article row sit in the middle of their buttons. FreshRSS's side padding pushed them 3.5px to the right, which showed as soon as the button had a surface. The gear of a feed and the button that closes a notification were off by up to 2px and are centered as well.
+- The icons in the account menu and in the sidebar of the settings line up with their labels; they sat up to 1px low. Menu entries that are buttons, such as "Logout" or "Mark all as read", have the same weight as the links around them.
+- The gear of a feed or category in the subscription management no longer turns into a light box with an invisible icon in the dark scheme, and neither does the key button while a password is shown. Mapco fills both with the primary color, which is light there.
+- The bars that close the sidebar, a menu or a panel on small screens are no longer the brightest surface on the page in the dark scheme.
+- The search button in the header stays inside the frame of its field under the pointer.
+- A field and the button joined to it share one frame: passwords, addresses, the new label in an article's label menu. The field had a border of its own inside the fainter one of the group, and the pair stood 2px taller than a field alone.
+- Articles at the end of the stream can be marked as read by scrolling. The theme had removed the room FreshRSS leaves below the big "Mark all as read" button, so the last screen of articles never left the top of the window. The room is back wherever that button is shown, in the normal and reader views below the card and in the panel of the global view, and is left out in print.
+- The feed name in the row of an article keeps the contrast of its color. It was dimmed a second time, to 3.8:1 on a read article under the pointer in the dark scheme.
+- In right-to-left languages the shade behind a settings panel fades out when the panel closes instead of vanishing at once.
+- The release checks hold the dark scheme to its contrast limits again. Since 1.5.0 they had skipped its colors without saying so; the released ones pass.
+
 ## 1.6.3 - 2026-12-30
 
 ### Changed
