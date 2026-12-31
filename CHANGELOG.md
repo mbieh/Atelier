@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- A click in the empty space beside a feed name in an article row opens the article. The link of the feed name was as wide as the whole line, so it opened the feed instead. Where only the name is shown, without the feed's icon, a long name is cut at the end of the free space instead of at 150px. By Inverle, in FreshRSS.
+
 ## 1.7.0 - 2026-12-31
 
 ### Changed
